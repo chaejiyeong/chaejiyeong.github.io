@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jiyeong Chae — Industrial Physical AI Researcher · DGIST</title>
+  <meta name="description" content="Industrial Physical AI (IPAI) Researcher. Industrial AMR · Low-cost Sensing · LLM/VLA-Driven Operations · Physical AI Deployment. Ph.D. Candidate at DGIST CSI Lab." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:title" content="Jiyeong Chae — Industrial Physical AI Researcher" />
+  <meta property="og:description" content="Industrial Physical AI · AMR · LLM/VLA-Driven Operations · Physical AI Deployment" />
+  <meta property="og:image" content="Profile.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Jiyeong Chae" />
+  <meta name="twitter:description" content="Industrial Physical AI Researcher · DGIST" />
+  <meta name="twitter:image" content="Profile.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------- Theme (Pantone 1665 burnt orange + 165 vibrant orange) ---------- */
+  :root {
+    /* light mode (default) */
+    --accent: #DC4405;            /* Pantone 1665 C */
+    --accent-soft: rgba(220, 68, 5, 0.08);
+    --accent-secondary: #FF671F;  /* Pantone 165 C */
+    --bg: #FFFCF8;                /* warm off-white */
+    --bg-elevated: #FAF6EE;
+    --text: #1F1612;
+    --text-muted: #5C4D44;
+    --text-faint: #998878;
+    --border: #EBE3D5;
+    --card-bg: #FFFFFF;
+    --highlight: #DC4405;
+  }
+  body.dark-mode {
+    --accent: #FF671F;            /* Pantone 165 C pops on dark */
+    --accent-soft: rgba(255, 103, 31, 0.12);
+    --accent-secondary: #DC4405;
+    --bg: #1A0F0A;                /* warm dark brown-black */
+    --bg-elevated: #251812;
+    --text: #F5E6D8;
+    --text-muted: #B89E89;
+    --text-faint: #6B5345;
+    --border: #2D1F18;
+    --card-bg: #251812;
+    --highlight: #FF671F;
+  }
+  body { background: var(--bg); color: var(--text); }
+
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.7; }
+
+  /* ---------- Container ---------- */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+  @media (max-width: 720px) { .container { padding: 0 1.25rem; } }
+
+  /* ---------- Top Nav ---------- */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 252, 248, 0.88);
+    border-bottom: 1px solid var(--border);
+  }
+  body.dark-mode .topnav { background: rgba(26, 15, 10, 0.78); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; }
+  .logo {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.95rem;
+    color: var(--text); letter-spacing: 0.05em;
+  }
+  .logo .accent { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; padding: 0; margin: 0; }
+  .nav-links a {
+    color: var(--text-muted); font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--text); opacity: 1; }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border); color: var(--text);
+    padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 5rem 0 4rem; }
+  .hero-grid {
+    display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: center;
+  }
+  .hero-grid > div:not(.hero-photo-wrap) { order: 2; }
+  .hero-photo-wrap { order: 1; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-photo-wrap { max-width: 200px; }
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 1.2rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ""; display: inline-block; width: 28px; height: 2px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1;
+    margin: 0 0 0.6rem; color: var(--text);
+  }
+  .hero-title {
+    font-size: 1.25rem; font-weight: 500; color: var(--text-muted);
+    margin: 0 0 1.5rem; letter-spacing: -0.01em;
+  }
+  .hero-tagline {
+    font-size: 1.05rem; line-height: 1.65; color: var(--text-muted);
+    max-width: 580px; margin: 0 0 1rem;
+  }
+  .hero-tagline em { color: var(--accent); font-style: normal; font-weight: 600; }
+  .hero-tagline-secondary {
+    font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);
+    max-width: 700px; margin: 0;
+  }
+  .hero-photo-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .hero-photo {
+    width: 100%; max-width: 280px; aspect-ratio: 1/1; object-fit: cover;
+    border-radius: 14px; border: 1px solid var(--border);
+  }
+  .hero-links {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 0.85rem;
+    justify-content: center; max-width: 280px;
+  }
+  .hero-links a {
+    color: var(--text); font-size: 0.85rem; font-weight: 500;
+    border-bottom: 1px solid var(--border); padding-bottom: 2px;
+  }
+  .hero-links a:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+
+  /* ---------- Stats ---------- */
+  .stats-bar {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 2rem 0; background: var(--bg-elevated);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  @media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700;
+    color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- Section ---------- */
+  section { padding: 4.5rem 0; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+    font-weight: 500; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-eyebrow::before {
+    content: ""; display: inline-block; width: 28px; height: 2px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 600;
+    margin: 0 0 0.5rem; color: var(--text); letter-spacing: -0.015em;
+  }
+  .section-lead {
+    font-size: 1.05rem; color: var(--text-muted); max-width: 720px;
+    margin: 0 0 2.5rem; line-height: 1.7;
+  }
+  .section-lead strong { color: var(--text); font-weight: 600; }
+  .section-lead em { color: var(--accent); font-style: normal; font-weight: 600; }
+  .pubs-stat-line { display: inline-block; }
+  @media (min-width: 720px) { .pubs-stat-line { white-space: nowrap; } }
+
+  /* ---------- Research Pillars (legacy, unused) ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+
+  /* ---------- Research Domain — AMR + Manipulator diagram ---------- */
+  .domain-diagram {
+    margin: 2.5rem 0 2rem;
+    display: flex; justify-content: center;
+    background: var(--bg-elevated);
+    border-top: 3px solid var(--accent);
+    border-radius: 0 0 8px 8px;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+  .domain-diagram svg { max-width: 100%; height: auto; }
+
+  .domain-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 720px) {
+    .domain-grid { grid-template-columns: 1fr; }
+  }
+  .domain-block {
+    padding: 1.5rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card-bg);
+    transition: all 0.2s;
+  }
+  .domain-block:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(220, 68, 5, 0.10);
+  }
+  body.dark-mode .domain-block:hover { box-shadow: 0 6px 18px rgba(255, 103, 31, 0.18); }
+  .domain-block-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+  }
+  .domain-block h3 {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.7rem; font-weight: 700; margin: 0 0 0.4rem;
+    color: var(--text); letter-spacing: -0.01em;
+  }
+  .domain-block-tagline {
+    font-size: 0.92rem; color: var(--accent);
+    margin: 0 0 1rem; font-style: italic; font-weight: 500;
+  }
+  .domain-block ul {
+    margin: 0; padding-left: 1.1rem; font-size: 0.88rem;
+    color: var(--text-muted); line-height: 1.7;
+  }
+  .domain-block li { margin-bottom: 0.15rem; }
+  .domain-block li::marker { color: var(--accent); }
+
+  .domain-bridge {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.05rem; line-height: 1.6;
+    color: var(--text-muted); text-align: center;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .domain-bridge em { color: var(--accent); font-style: italic; font-weight: 600; }
+  .pillar {
+    padding: 1.75rem 1.5rem;
+    border-top: 3px solid var(--accent);
+    border-radius: 0;
+    background: var(--card-bg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.2s;
+  }
+  .pillar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(220, 68, 5, 0.12);
+  }
+  body.dark-mode .pillar:hover { box-shadow: 0 4px 14px rgba(255, 103, 31, 0.18); }
+  .pillar-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+  .pillar h3 {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 2.2rem; font-weight: 700; margin: 0 0 0.3rem;
+    color: var(--accent); letter-spacing: -0.02em;
+  }
+  .pillar-motto {
+    font-size: 0.92rem; color: var(--text); font-weight: 500;
+    margin: 0 0 1rem; font-style: italic;
+  }
+  .pillar-topics { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ---------- Featured Papers ---------- */
+  .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) { .featured-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Open Source rows ---------- */
+  .repo-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 1.5rem;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .repo-row:last-child { border-bottom: none; }
+  .repo-name {
+    font-size: 1.05rem; font-weight: 600; color: var(--text);
+    display: block; border-bottom: none;
+  }
+  .repo-name:hover { color: var(--accent); opacity: 1; }
+  .repo-tags {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--accent); margin-top: 0.3rem; letter-spacing: 0.02em;
+  }
+  .repo-links {
+    display: flex; gap: 1.1rem; flex-wrap: wrap;
+    margin-top: 0.5rem; font-size: 0.85rem;
+  }
+  .repo-links a {
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border); padding-bottom: 1px;
+  }
+  .repo-links a:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  .repo-stats {
+    display: flex; gap: 1rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.88rem;
+    color: var(--text-muted); white-space: nowrap;
+  }
+  .repo-stat { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .repo-stat svg { opacity: 0.7; }
+  .repo-stat .repo-stars,
+  .repo-stat .repo-forks { color: var(--text); font-weight: 500; }
+  @media (max-width: 600px) {
+    .repo-row { grid-template-columns: 1fr; }
+    .repo-stats { margin-top: 0.5rem; }
+  }
+  .paper-card {
+    padding: 1.75rem 1.5rem; border: 1px solid var(--border);
+    border-radius: 4px; background: var(--card-bg);
+    display: flex; flex-direction: column; transition: all 0.2s;
+  }
+  .paper-card:hover {
+    border-color: var(--accent); transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(220, 68, 5, 0.10);
+  }
+  body.dark-mode .paper-card:hover { box-shadow: 0 6px 18px rgba(255, 103, 31, 0.18); }
+  .paper-card.featured-invited {
+    border-left-width: 4px;
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .paper-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.85rem; font-weight: 500;
+  }
+  .paper-title {
+    font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+    margin: 0 0 0.85rem; color: var(--text);
+  }
+  .paper-title a { color: var(--text); border-bottom: none; }
+  .paper-title a:hover { color: var(--accent); opacity: 1; }
+  .paper-authors {
+    font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.85rem;
+    line-height: 1.55;
+  }
+  .paper-authors strong { color: var(--text); font-weight: 600; }
+  .paper-highlight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem; color: var(--accent);
+    margin: 0.4rem 0 1rem; padding: 0 0 0.5rem 1.4rem;
+    border-bottom: 1px solid var(--accent);
+    letter-spacing: 0.04em; line-height: 1.55;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .paper-highlight::before {
+    content: "▸"; position: absolute; left: 0; top: 0;
+    color: var(--accent); font-weight: 700;
+  }
+  .paper-highlight strong { color: var(--accent); font-weight: 700; text-transform: none; letter-spacing: 0.01em; }
+  .paper-links { margin-top: auto; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .paper-links a {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); padding: 0.3rem 0.55rem; border: 1px solid var(--border);
+    border-radius: 6px; transition: all 0.2s;
+  }
+  .paper-links a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); opacity: 1; }
+
+  /* ---------- News timeline ---------- */
+  .news-list {
+    border-left: 1px solid var(--border); padding-left: 1.5rem; margin-left: 0.5rem;
+  }
+  .news-row {
+    display: grid; grid-template-columns: 100px 1fr; gap: 1.25rem;
+    padding: 0.55rem 0; position: relative;
+  }
+  .news-row::before {
+    content: ""; position: absolute; left: -1.94rem; top: 0.95rem;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint);
+  }
+  .news-row.highlight::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .news-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--text-muted); padding-top: 0.1rem;
+  }
+  .news-content { font-size: 0.92rem; color: var(--text); }
+  .news-content a { color: var(--accent); border-bottom: 1px solid transparent; }
+  .news-content a:hover { border-color: var(--accent); }
+  .news-row.highlight .news-content { color: var(--text); font-weight: 500; }
+  .news-extra { display: none; }
+  body.news-expanded .news-extra { display: grid; }
+  .news-toggle {
+    margin-top: 1.5rem; margin-left: 2rem; padding: 0.4rem 0.8rem;
+    background: transparent; border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text-muted); cursor: pointer; font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace; transition: all 0.2s;
+  }
+  .news-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Talk list ---------- */
+  .simple-list { list-style: none; padding: 0; margin: 0; }
+  .simple-list li {
+    display: grid; grid-template-columns: 110px 1fr; gap: 1.25rem;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+  }
+  .simple-list li:last-child { border-bottom: none; }
+  .simple-list .item-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-muted);
+  }
+  .simple-list .item-content { font-size: 0.95rem; }
+  .simple-list .item-meta { font-size: 0.85rem; color: var(--text-faint); margin-left: 0.5rem; }
+
+  /* ---------- Publications full list ---------- */
+  .pub-year {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+    font-weight: 500; margin: 2.25rem 0 0.85rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .pub-row {
+    display: grid; grid-template-columns: 30px 1fr; gap: 0.85rem;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+  }
+  .pub-row:last-child { border-bottom: none; }
+  .pub-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--text-faint); padding-top: 0.18rem;
+  }
+  .pub-body { font-size: 0.92rem; line-height: 1.55; }
+  .pub-title { color: var(--text); font-weight: 500; }
+  .pub-title a { color: var(--text); border-bottom: 1px solid transparent; }
+  .pub-title a:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  .pub-authors { color: var(--text-muted); font-size: 0.86rem; margin-top: 0.2rem; }
+  .pub-authors strong { color: var(--text); font-weight: 600; }
+  .pub-venue {
+    font-size: 0.82rem; color: var(--accent); margin-top: 0.2rem;
+    font-style: italic;
+  }
+  .pub-status {
+    font-size: 0.82rem; color: var(--text-muted);
+    font-style: normal; margin-left: 0.35rem;
+  }
+  .pub-status::before {
+    content: "· "; color: var(--text-faint); margin-right: 0.15rem;
+  }
+  .pub-arxiv {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); margin-left: 0.4rem;
+  }
+
+  /* ---------- About / Timeline ---------- */
+  .about-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem;
+  }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-block h3 {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.35rem; font-weight: 600; margin: 0 0 1.25rem;
+    color: var(--text); letter-spacing: -0.01em;
+  }
+  .timeline-row {
+    display: grid; grid-template-columns: 140px 1fr; gap: 1rem;
+    padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-period {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+    color: var(--text-muted); padding-top: 0.22rem;
+    white-space: nowrap;
+  }
+  .timeline-content { font-size: 0.88rem; min-width: 0; }
+  .timeline-role { color: var(--text); font-weight: 500; letter-spacing: -0.005em; }
+  .timeline-org { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.18rem; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: 130px 1fr; gap: 0.5rem 1rem; }
+  .skill-cat {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); padding-top: 0.2rem;
+  }
+  .skill-list { font-size: 0.92rem; color: var(--text-muted); padding: 0.18rem 0 0.85rem; }
+  .tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--text); background: var(--bg-elevated);
+    padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border);
+    margin: 2px 4px 2px 0;
+  }
+
+  /* ---------- Awards ---------- */
+  .award-row {
+    display: grid; grid-template-columns: 60px 1fr; gap: 1.25rem;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+  }
+  .award-row:last-child { border-bottom: none; }
+  .award-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--text-faint); padding-top: 0.18rem;
+    white-space: nowrap;
+  }
+  .award-title { color: var(--text); font-weight: 500; font-size: 0.95rem; }
+  a.award-title { color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+  a.award-title:hover { color: var(--text); border-color: var(--text-muted); opacity: 0.75; }
+  .award-org { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.18rem; }
+  .award-meta { font-size: 0.78rem; color: var(--text-faint); margin-top: 0.18rem; }
+
+  /* ---------- Conferences inline ---------- */
+  .conf-year {
+    display: grid; grid-template-columns: 60px 1fr; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--border);
+  }
+  .conf-year:last-child { border-bottom: none; }
+  .conf-yr {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    color: var(--accent); padding-top: 0.18rem;
+  }
+  .conf-list { font-size: 0.9rem; line-height: 1.85; color: var(--text); }
+  .conf-meta { font-size: 0.82rem; color: var(--text-faint); }
+  .conf-sep { color: var(--text-faint); margin: 0 0.5rem; opacity: 0.5; }
+
+  /* ---------- Peer Review ---------- */
+  .review-block { margin-bottom: 1.75rem; }
+  .review-year-head {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    color: var(--accent); margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .review-pub {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;
+    margin-right: 0.6rem;
+  }
+  .review-journal {
+    font-style: italic; color: var(--text); font-size: 0.92rem;
+    margin-right: 0.85rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 3rem 0; border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end;
+  }
+  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-name {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.6rem; font-weight: 600; margin: 0 0 0.3rem; color: var(--text);
+  }
+  .footer-affil { font-size: 0.88rem; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .footer-links a { color: var(--text-muted); font-size: 0.85rem; }
+  .footer-copy {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--text-faint); margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border); text-align: center;
+  }
+
+  /* ---------- Misc ---------- */
+  .show-more-link {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent); cursor: pointer; display: inline-block;
+    margin-top: 0.5rem; border-bottom: 1px solid transparent;
+  }
+  .show-more-link:hover { border-color: var(--accent); }
+  body.pubs-collapsed .pub-extra { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- ====================== TOP NAV ====================== -->
+<nav class="topnav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">Jiyeong Chae</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleMode()" aria-label="Toggle theme">☀</button>
+  </div>
+</nav>
+
+<!-- ====================== HERO ====================== -->
+<header id="top" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">DGIST · Ph.D. Candidate · CSI Lab</div>
+      <h1 class="hero-name">Jiyeong Chae</h1>
+      <p class="hero-title">Industrial Physical AI Researcher</p>
+      <p class="hero-tagline">
+        I bring <em>Physical&nbsp;AI</em> to the industrial floor — translating field constraints
+        into embodied systems that actually run on commodity sensors and existing&nbsp;ROS&nbsp;2 stacks.
+      </p>
+      <p class="hero-tagline-secondary">
+        Research focus on Industrial&nbsp;AMR Navigation, Low-cost&nbsp;Sensing, LLM/VLA-Driven&nbsp;Operations, and Physical&nbsp;AI deployment.
+      </p>
+    </div>
+    <div class="hero-photo-wrap">
+      <a href="Profile.jpg" target="_blank" rel="noopener">
+        <img src="Profile.jpg" alt="Jiyeong Chae" class="hero-photo" />
+      </a>
+      <div class="hero-links">
+        <a href="mailto:cowldud3@dgist.ac.kr">Email</a>
+        <a href="https://scholar.google.co.kr/citations?user=0oFpjHkAAAAJ&hl=ko" target="_blank">Scholar</a>
+        <a href="https://github.com/chaejiyeong" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/jiyeong-chae-3b67aa275/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ====================== STATS ====================== -->
+<div class="stats-bar">
+  <div class="container stats-grid">
+    <div class="stat">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Citations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">13+</div>
+      <div class="stat-label">International Papers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">First / Co-First</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Patents (3 as 1st Inventor)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== RESEARCH ====================== -->
+<section id="research">
+  <div class="container">
+    <div class="section-eyebrow">Research Domain</div>
+    <h2 class="section-title">Industrial Physical AI (IPAI)</h2>
+    <p class="section-lead">
+      A research direction that brings <strong>Physical&nbsp;AI</strong> down to the industrial
+      floor — across the two embodied platforms that drive modern manufacturing: the
+      <em>Industrial&nbsp;AMR</em> that <em>moves</em>, and the <em>Manipulator</em> that <em>acts</em>.
+      Both run on commodity sensors, legacy ROS&nbsp;2 stacks, and the same operational metrics.
+      My research builds the AI that ships across both.
+    </p>
+
+    <div class="domain-grid">
+      <div class="domain-block">
+        <div class="domain-block-eyebrow">Where I Work Today</div>
+        <h3>Industrial AMR</h3>
+        <p class="domain-block-tagline">Mobile platforms that <em>move</em> across the floor.</p>
+        <ul>
+          <li>Costmap layers &amp; policy-aware navigation (Time-aware, Cooperative, LLM-driven)</li>
+          <li>Low-cost 2D LiDAR perception &amp; mapping (PINMAP)</li>
+          <li>Multi-AMR cooperation &amp; lifelong learning</li>
+          <li>Operational metrics: throughput, jerk, collision risk</li>
+        </ul>
+      </div>
+
+      <div class="domain-block">
+        <div class="domain-block-eyebrow">Where I'm Extending Next</div>
+        <h3>Manipulator</h3>
+        <p class="domain-block-tagline">Articulated arms that <em>act</em> on the world.</p>
+        <ul>
+          <li>VLA (Vision-Language-Action) for industrial manipulation</li>
+          <li>Foundation models grounded in operational constraints</li>
+          <li>Embodied AI for repeatable, deployable tasks</li>
+          <li>Industrial fault diagnosis &amp; action verification</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="domain-bridge">
+      Both platforms live on the same operational floor, and both ask the same question:
+      <em>can we make embodied intelligence actually deployable?</em>
+      Industrial Physical AI is my answer.
+    </p>
+  </div>
+</section>
+
+<!-- ====================== FEATURED ====================== -->
+<section id="featured">
+  <div class="container">
+    <div class="section-eyebrow">Featured Work</div>
+    <h2 class="section-title">Selected Publications</h2>
+    <p class="section-lead">
+      Curated from <strong>13+ international peer-reviewed papers</strong> (8 first or co-first authored).
+      Featured items highlight the most representative threads of recent research.
+    </p>
+
+    <div class="featured-grid">
+
+      <article class="paper-card featured-invited">
+        <div class="paper-tag">IEEE TICPS · Published 2023</div>
+        <h3 class="paper-title"><a href="https://ieeexplore.ieee.org/abstract/document/10285426" target="_blank">A Survey and Perspective on Industrial Cyber-Physical Systems (ICPS): From ICPS to AI-augmented ICPS</a></h3>
+        <p class="paper-authors"><strong>Jiyeong Chae*</strong>, Sanghoon Lee*, Junhyung Jang, Seohyung Hong, Kyung-Joon Park</p>
+        <p class="paper-highlight"><strong>Top-5 Most-Cited Paper</strong> in IEEE TICPS · 78+ citations · ICPS-to-AI-augmented framework</p>
+      </article>
+
+      <article class="paper-card">
+        <div class="paper-tag">Elsevier JIII · Published 2025</div>
+        <h3 class="paper-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2452414X25001645" target="_blank">From Issues to Routes: A Cooperative Costmap with Lifelong Learning for Multi-AMR Navigation</a></h3>
+        <p class="paper-authors"><strong>Jiyeong Chae*</strong>, Sanghoon Lee*, Hyunkyo Seo, Kyung-Joon Park</p>
+        <p class="paper-highlight"><strong>Highest IF</strong> Among Industrial Engineering Journals · JCR Q1 · Cooperative Multi-AMR navigation</p>
+      </article>
+
+      <article class="paper-card">
+        <div class="paper-tag">IEEE TIM · Published 2025</div>
+        <h3 class="paper-title"><a href="https://ieeexplore.ieee.org/document/10991965" target="_blank">PINMAP: A Cost-efficient Algorithm for Glass Detection and Mapping Using Low-cost 2D LiDAR</a></h3>
+        <p class="paper-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Sanghoon Lee, Kyung-Joon Park</p>
+        <p class="paper-highlight"><strong>Patent Filed</strong>: Indoor Map Generation (KR 10-2024-0145250 + PCT) · Low-cost 2D LiDAR glass detection</p>
+      </article>
+
+      <article class="paper-card">
+        <div class="paper-tag">ACM TCPS · Published 2025</div>
+        <h3 class="paper-title"><a href="https://dl.acm.org/doi/10.1145/3721437" target="_blank">Cyber-Physical AI: Systematic Research Domain for Integrating AI and Cyber-Physical Systems</a></h3>
+        <p class="paper-authors">Sanghoon Lee, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</p>
+        <p class="paper-highlight">First systematic framework defining Cyber-Physical AI · Foundation for Industrial Physical AI direction</p>
+      </article>
+
+      <article class="paper-card">
+        <div class="paper-tag">EAAI · Under Review</div>
+        <h3 class="paper-title"><a href="#">From Hype to Reality: A Survey of Physical AI in Industrial Robotics</a></h3>
+        <p class="paper-authors">Sanghoon Lee*, <strong>Jiyeong Chae*</strong>, Jinhong Park, Kyung-Joon Park</p>
+        <p class="paper-highlight">Survey of Physical AI in Industrial Robotics · Bridging hype and deployment reality</p>
+      </article>
+
+      <article class="paper-card">
+        <div class="paper-tag">Elsevier RAS · Under Review</div>
+        <h3 class="paper-title"><a href="#">Natural-Language to Operational Policies: LLM-Driven Costmaps for Industrial AMRs</a></h3>
+        <p class="paper-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Heonjae Lee, Sanghoon Lee, Kyung-Joon Park</p>
+        <p class="paper-highlight">First LLM-driven costmap framework for industrial AMRs · Patent Filed (KR 10-2025-0213292)</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================== NEWS ====================== -->
+<section id="news">
+  <div class="container">
+    <div class="section-eyebrow">Recent</div>
+    <h2 class="section-title">News</h2>
+
+    <div class="news-list">
+
+      <div class="news-row highlight">
+        <div class="news-date">2026.02.10</div>
+        <div class="news-content">Co-authored paper accepted to <a href="https://infocom2026.ieee-infocom.org/" target="_blank">INFOCOM NetRobiCS 2026</a></div>
+      </div>
+      <div class="news-row highlight">
+        <div class="news-date">2026.01.23</div>
+        <div class="news-content"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7420363100006068224/" target="_blank">CSI Lab Industry Week</a> with <a href="https://42dot.ai/" target="_blank">42dot</a>, <a href="https://www.naverlabs.com/" target="_blank">NAVER LABS</a>, <a href="https://www.robotis.com/" target="_blank">ROBOTIS</a></div>
+      </div>
+      <div class="news-row">
+        <div class="news-date">2025.12</div>
+        <div class="news-content">Paper published in <a href="https://link.springer.com/article/10.1007/s12555-025-0558-8" target="_blank">Springer IJCAS</a> — Time-aware Costmap for AMR Navigation</div>
+      </div>
+      <div class="news-row">
+        <div class="news-date">2025.11.04</div>
+        <div class="news-content">Co-authored poster at <a href="https://2025.iccas.org/" target="_blank">ICCAS 2025</a> in Incheon</div>
+      </div>
+      <div class="news-row highlight">
+        <div class="news-date">2025.09.05</div>
+        <div class="news-content"><strong>From Issues to Routes</strong> — co-first authored paper accepted in <a href="https://www.jiii.org/" target="_blank">Elsevier JIII</a></div>
+      </div>
+      <div class="news-row">
+        <div class="news-date">2025.07.08</div>
+        <div class="news-content">Co-authored workshop paper at <a href="https://icufn.org/" target="_blank">ICUFN 2025</a> in Lisbon</div>
+      </div>
+      <div class="news-row">
+        <div class="news-date">2025.05.07</div>
+        <div class="news-content"><strong>PINMAP</strong> — first-authored paper published in <a href="https://ieeexplore.ieee.org/document/10991965" target="_blank">IEEE TIM</a></div>
+      </div>
+      <div class="news-row">
+        <div class="news-date">2025.03.06</div>
+        <div class="news-content">Co-authored paper published in <a href="https://dl.acm.org/doi/abs/10.1145/3721437" target="_blank">ACM TCPS</a> — Cyber-Physical AI</div>
+      </div>
+
+      <div class="news-row news-extra">
+        <div class="news-date">2024.10.22</div>
+        <div class="news-content">Patent <em>Method and Apparatus for Generating Indoor Maps</em> filed (Application No. 10-2024-0145250)</div>
+      </div>
+      <div class="news-row news-extra highlight">
+        <div class="news-date">2024.08</div>
+        <div class="news-content"><strong>False Alarm Prevention</strong> — co-first authored paper published in <a href="https://ieeexplore.ieee.org/abstract/document/10643479/" target="_blank">IEEE Sensors Journal</a></div>
+      </div>
+      <div class="news-row news-extra">
+        <div class="news-date">2024.06</div>
+        <div class="news-content">Attended <a href="https://conf.kics.or.kr/" target="_blank">KICS Summer 2024</a> in Jeju</div>
+      </div>
+      <div class="news-row news-extra">
+        <div class="news-date">2024.01</div>
+        <div class="news-content">First-authored domestic poster — <strong>Sound-based Machine Fault Diagnosis</strong> at <a href="https://conf.kics.or.kr/" target="_blank">KICS Winter 2024</a></div>
+      </div>
+      <div class="news-row news-extra highlight">
+        <div class="news-date">2023.10</div>
+        <div class="news-content"><strong>ICPS Survey</strong> — co-first authored survey published in <a href="https://ieeexplore.ieee.org/abstract/document/10285426" target="_blank">IEEE TICPS</a> (now 78+ citations)</div>
+      </div>
+
+    </div>
+
+    <button class="news-toggle" onclick="document.body.classList.toggle('news-expanded'); this.textContent = document.body.classList.contains('news-expanded') ? '— Show less' : '+ Show all news';">+ Show all news</button>
+  </div>
+</section>
+
+<!-- ====================== PUBLICATIONS (FULL) ====================== -->
+<section id="publications">
+  <div class="container">
+    <div class="section-eyebrow">Complete List</div>
+    <h2 class="section-title">Publications</h2>
+    <p class="section-lead">
+      <span class="pubs-stat-line"><strong>13+&nbsp;international&nbsp;papers</strong> · 8&nbsp;first&nbsp;or&nbsp;co-first · 1&nbsp;domestic · 5&nbsp;patents.</span>
+      <br /><span style="color:var(--text-faint); font-size: 0.85em;">* indicates equal contribution as first authors.</span>
+    </p>
+
+    <!-- International Papers -->
+    <div class="pub-year">International Papers</div>
+    <div class="pub-row">
+      <div class="pub-num">[13]</div>
+      <div class="pub-body">
+        <div class="pub-title">From Hype to Reality: A Survey of Physical AI in Industrial Robotics</div>
+        <div class="pub-authors">Sanghoon Lee*, <strong>Jiyeong Chae*</strong>, Jinhong Park, Kyung-Joon Park</div>
+        <div class="pub-venue">Engineering Applications of Artificial Intelligence (EAAI)<span class="pub-status">Under Review</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[12]</div>
+      <div class="pub-body">
+        <div class="pub-title">Natural-Language to Operational Policies: LLM-Driven Costmaps for Industrial AMRs</div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Heonjae Lee, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">Robotics and Autonomous Systems (RAS), Elsevier<span class="pub-status">Under Review</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[11]</div>
+      <div class="pub-body">
+        <div class="pub-title">Robust Localization in Dynamic Indoor Environments Using Structure-Guided Point-wise LiDAR Scoring</div>
+        <div class="pub-authors">Yeong-gi Hong*, Donghyung Lee, Sanghoon Lee, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026<span class="pub-status">Under Review</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[10]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2508.10413" target="_blank">Probabilistic Latency Analysis of the Data Distribution Service in ROS 2</a></div>
+        <div class="pub-authors">Sanghoon Lee, Hyung-Seok Park, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE Transactions on Vehicular Technology (TVT)<span class="pub-status">Under Review</span> <a class="pub-arxiv" href="https://arxiv.org/abs/2508.10413" target="_blank">[arXiv]</a></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[9]</div>
+      <div class="pub-body">
+        <div class="pub-title">Discovery Storm: Scalability Analysis of DDS and Zenoh in Large-Scale Wireless Robotic Networks</div>
+        <div class="pub-authors">Sanghoon Lee, Yeonwoo Choi, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE INFOCOM NetRobiCS 2026 Workshop, Feb. 2026<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[8]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://link.springer.com/article/10.1007/s12555-025-0558-8" target="_blank">Time-aware Costmap for Smoother and Less Disruptive AMR Navigation With ROS 2</a></div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">International Journal of Control, Automation, and Systems (IJCAS), Dec. 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[7]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2452414X25001645" target="_blank">From Issues to Routes: A Cooperative Costmap with Lifelong Learning for Multi-AMR Navigation</a></div>
+        <div class="pub-authors"><strong>Jiyeong Chae*</strong>, Sanghoon Lee*, Hyunkyo Seo, Kyung-Joon Park</div>
+        <div class="pub-venue">Journal of Industrial Information Integration (JIII), Sep. 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[6]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/11192433/" target="_blank">Poster: How to Send Large Data in ROS 2</a></div>
+        <div class="pub-authors">Sanghoon Lee, Taehun Kim, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE International Conference on Network Protocols (ICNP) 2025, Sep. 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[5]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/11170038/" target="_blank">Integrating ROS 2 and Physical AI: Architecture and Challenges</a></div>
+        <div class="pub-authors">Sanghoon Lee, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">International Conference on Ubiquitous and Future Networks (ICUFN) 2025, Jul. 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[4]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/document/10991965" target="_blank">PINMAP: A Cost-efficient Algorithm for Glass Detection and Mapping Using Low-cost 2D LiDAR</a></div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE Transactions on Instrumentation and Measurement (TIM), May 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[3]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3721437" target="_blank">Cyber-Physical AI: Systematic Research Domain for Integrating AI and Cyber-Physical Systems</a></div>
+        <div class="pub-authors">Sanghoon Lee, <strong>Jiyeong Chae</strong>, Kyung-Joon Park</div>
+        <div class="pub-venue">ACM Transactions on Cyber-Physical Systems (TCPS), Feb. 2025<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[2]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/10643479/" target="_blank">False Alarm Prevention through Domain Knowledge-driven Machine Learning: Leakage Detection in Water Distribution Networks</a></div>
+        <div class="pub-authors">Sanghoon Lee*, <strong>Jiyeong Chae*</strong>, Sihoon Moon, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE Sensors Journal, Aug. 2024<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[1]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/10285426" target="_blank">A Survey and Perspective on Industrial Cyber-Physical Systems (ICPS): From ICPS to AI-augmented ICPS</a></div>
+        <div class="pub-authors"><strong>Jiyeong Chae*</strong>, Sanghoon Lee*, Junhyung Jang, Seohyung Hong, Kyung-Joon Park</div>
+        <div class="pub-venue">IEEE Transactions on Industrial Cyber-Physical Systems (TICPS), Oct. 2023<span class="pub-status">Published</span></div>
+      </div>
+    </div>
+
+    <!-- Domestic -->
+    <div class="pub-year">Domestic Papers</div>
+    <div class="pub-row">
+      <div class="pub-num">[D1]</div>
+      <div class="pub-body">
+        <div class="pub-title"><a href="https://www.dbpia.co.kr/pdf/pdfView.do?nodeId=NODE11737135" target="_blank">Sound-based Machine Fault Diagnosis via Active Learning in Industrial Environments</a></div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">Korean Institute of Communication and Information Sciences (KICS) Winter Conference, Jan. 2024</div>
+      </div>
+    </div>
+
+    <!-- Patents -->
+    <div class="pub-year">Patents</div>
+    <div class="pub-row">
+      <div class="pub-num">[P5]</div>
+      <div class="pub-body">
+        <div class="pub-title">Method and Apparatus for Autonomous Robot Control Using Costmap Update</div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Heonjae Lee, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">Republic of Korea, App. No. 10-2025-0213292 — Reflecting non-expert natural-language commands into industrial robot autonomous navigation<span class="pub-status">Filed</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[P4]</div>
+      <div class="pub-body">
+        <div class="pub-title">Method and Apparatus for Generating Indoor Maps (PCT International)</div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">PCT International Application No. PCT/KR2025/016866 — High-accuracy indoor glass detection &amp; mapping via low-cost 2D LiDAR<span class="pub-status">Filed</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[P3]</div>
+      <div class="pub-body">
+        <div class="pub-title">Method and Apparatus for Detecting Leakage in Water Pipeline Networks</div>
+        <div class="pub-authors">Young-gi Hong, Kyung-Joon Park, Sanghoon Lee, <strong>Jiyeong Chae</strong></div>
+        <div class="pub-venue">Republic of Korea, App. No. 10-2025-0008593, Jan. 21, 2025<span class="pub-status">Filed</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[P2]</div>
+      <div class="pub-body">
+        <div class="pub-title">Method and Apparatus for Generating Indoor Maps</div>
+        <div class="pub-authors"><strong>Jiyeong Chae</strong>, Hyunkyo Seo, Sanghoon Lee, Kyung-Joon Park</div>
+        <div class="pub-venue">Republic of Korea, App. No. 10-2024-0145250, Oct. 22, 2024 — High-accuracy indoor glass detection &amp; mapping via low-cost 2D LiDAR<span class="pub-status">Filed</span></div>
+      </div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">[P1]</div>
+      <div class="pub-body">
+        <div class="pub-title">Leakage Detection Device and Method</div>
+        <div class="pub-authors">Kyung-Joon Park, Sanghoon Lee, <strong>Jiyeong Chae</strong></div>
+        <div class="pub-venue">Republic of Korea, App. No. 10-2024-0004960, Jan. 11, 2024<span class="pub-status">Filed</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== ABOUT ====================== -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">Background</div>
+    <h2 class="section-title">About</h2>
+
+    <div class="about-grid">
+
+      <!-- Experience -->
+      <div class="about-block">
+        <h3>Research Experience</h3>
+        <div class="timeline-row">
+          <div class="timeline-period">2022.02 — 2022.12</div>
+          <div class="timeline-content">
+            <div class="timeline-role">UGRP — AI Technology for Industrial CPS</div>
+            <div class="timeline-org">DGIST Undergraduate Research Program</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-period">2021.02 — 2021.12</div>
+          <div class="timeline-content">
+            <div class="timeline-role">UGRP — Indoor Localization System Using Wireless Sensor Networks</div>
+            <div class="timeline-org">DGIST Undergraduate Research Program</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-period">2021 (Winter)</div>
+          <div class="timeline-content">
+            <div class="timeline-role">Research Intern</div>
+            <div class="timeline-org">CSI Lab, DGIST</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-period">2020 (Summer)</div>
+          <div class="timeline-content">
+            <div class="timeline-role">Research Intern</div>
+            <div class="timeline-org">Computer Architecture and Systems (CAS) Lab, DGIST</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="about-block">
+        <h3>Education</h3>
+        <div class="timeline-row">
+          <div class="timeline-period">2023.02 — Present</div>
+          <div class="timeline-content">
+            <div class="timeline-role">Integrated M.S./Ph.D. in Electrical Engineering&nbsp;and Computer&nbsp;Science</div>
+            <div class="timeline-org">DGIST · Advisor: Prof. Kyung-Joon Park · GPA 4.10 / 4.3 (4.33 / 4.5)</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-period">2020.06 — 2020.08</div>
+          <div class="timeline-content">
+            <div class="timeline-role">International Student Programs</div>
+            <div class="timeline-org">University of California, Berkeley</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-period">2019.02 — 2023.02</div>
+          <div class="timeline-content">
+            <div class="timeline-role">B.S. in Computer Science</div>
+            <div class="timeline-org">DGIST · GPA 3.74 / 4.3 (4.03 / 4.5)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Skills -->
+    <h3 style="font-family:'Crimson Pro',Georgia,serif; font-size:1.35rem; font-weight:600; margin: 3rem 0 1.25rem; color: var(--text);">Technical Skills</h3>
+    <div class="skills-grid">
+      <div class="skill-cat">Robotics &amp; Autonomy</div>
+      <div class="skill-list">
+        <span class="tag">ROS 2</span><span class="tag">Navigation (Nav2)</span><span class="tag">SLAM</span>
+        <span class="tag">Localization (2D LiDAR, Vision)</span><span class="tag">Multi-AMR Navigation</span>
+      </div>
+      <div class="skill-cat">Simulation &amp; Digital Twin</div>
+      <div class="skill-list">
+        <span class="tag">Gazebo</span><span class="tag">NVIDIA Isaac Sim (Omniverse)</span>
+      </div>
+      <div class="skill-cat">ML for Industrial Systems</div>
+      <div class="skill-list">
+        <span class="tag">Domain Knowledge-driven ML</span><span class="tag">Active Learning</span><span class="tag">LLM-driven Navigation Interfaces</span>
+      </div>
+      <div class="skill-cat">Systems / Networking</div>
+      <div class="skill-list">
+        <span class="tag">DDS Concepts</span><span class="tag">QoS Tuning</span>
+      </div>
+      <div class="skill-cat">Programming &amp; Tooling</div>
+      <div class="skill-list">
+        <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Linux / Ubuntu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== AWARDS ====================== -->
+<section id="awards">
+  <div class="container">
+    <div class="section-eyebrow">Recognition</div>
+    <h2 class="section-title">Honors &amp; Awards</h2>
+
+    <div class="award-row">
+      <div class="award-num">[5]</div>
+      <div>
+        <div class="award-title">Next-Generation Engineering Researcher Award (차세대 공학연구자상)</div>
+        <div class="award-org">Korea Institute of Engineering Promotion &amp; Technology (KIET)</div>
+      </div>
+    </div>
+    <div class="award-row">
+      <div class="award-num">[2-4]</div>
+      <div>
+        <div class="award-title">Dean's List (Top Academic Performers)</div>
+        <div class="award-org">DGIST</div>
+        <div class="award-meta">Spring 2021 · Spring 2022 · Fall 2022</div>
+      </div>
+    </div>
+    <div class="award-row">
+      <div class="award-num">[1]</div>
+      <div>
+        <div class="award-title">College Entrance Scholarship — Student of Remarkable Academic Excellence</div>
+        <div class="award-org">DGIST</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ACTIVITIES ====================== -->
+<section id="activities">
+  <div class="container">
+    <div class="section-eyebrow">Service</div>
+    <h2 class="section-title">Activities</h2>
+
+    <h3 style="font-family:'Crimson Pro',Georgia,serif; font-size:1.35rem; font-weight:600; margin: 0 0 1.25rem; color: var(--text);">Conferences</h3>
+
+    <div class="conf-year">
+      <div class="conf-yr">2026</div>
+      <div class="conf-list">
+        ROSCon KR 2026 <span class="conf-meta">(Session, Seongnam, South Korea)</span>
+      </div>
+    </div>
+    <div class="conf-year">
+      <div class="conf-yr">2025</div>
+      <div class="conf-list">
+        AIoT 2025 <span class="conf-meta">(Attended, Seoul, South Korea)</span><span class="conf-sep">·</span>ROSCon 2025 <span class="conf-meta">(Attended, Singapore)</span><span class="conf-sep">·</span>ICML 2025 <span class="conf-meta">(Attended, Vancouver, Canada)</span><span class="conf-sep">·</span>KICS Summer 2025 <span class="conf-meta">(Poster, Jeju, South Korea)</span>
+      </div>
+    </div>
+    <div class="conf-year">
+      <div class="conf-yr">2024</div>
+      <div class="conf-list">
+        AIoT 2024 <span class="conf-meta">(Attended, Seoul, South Korea)</span><span class="conf-sep">·</span>AW 2024 <span class="conf-meta">(Attended, Seoul, South Korea)</span><span class="conf-sep">·</span>ROSCon 2024 <span class="conf-meta">(Attended, Odense, Denmark)</span><span class="conf-sep">·</span>KICS Winter 2024 <span class="conf-meta">(Attended, PyeongChang, South Korea)</span><span class="conf-sep">·</span>KICS Summer 2024 <span class="conf-meta">(Attended, Jeju, South Korea)</span>
+      </div>
+    </div>
+    <div class="conf-year">
+      <div class="conf-yr">2023</div>
+      <div class="conf-list">
+        ICML 2023 <span class="conf-meta">(Attended, Hawaii, USA)</span><span class="conf-sep">·</span>KICS Summer 2023 <span class="conf-meta">(Attended, Jeju, South Korea)</span>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Crimson Pro',Georgia,serif; font-size:1.35rem; font-weight:600; margin: 3rem 0 1.25rem; color: var(--text);">Peer Review</h3>
+
+    <div class="review-block">
+      <div class="review-year-head">2025 — Present</div>
+      <div>
+        <span class="review-pub">Nature</span><span class="review-journal">Nature Reviews Electrical Engineering</span><br />
+        <span class="review-pub">IEEE</span><span class="review-journal">Transactions on Communications</span>
+      </div>
+    </div>
+
+    <div class="review-block">
+      <div class="review-year-head">2024 — Present</div>
+      <div>
+        <span class="review-pub">IEEE</span><span class="review-journal">Transactions on Industrial Cyber-Physical Systems (TICPS)</span>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-name">Jiyeong Chae</div>
+        <div class="footer-affil">Ph.D. Candidate · CSI Lab · DGIST</div>
+        <div class="footer-affil" style="margin-top: 0.3rem;">cowldud3@dgist.ac.kr</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://csi.dgist.ac.kr/" target="_blank">CSI Lab</a>
+        <a href="https://scholar.google.co.kr/citations?user=0oFpjHkAAAAJ&hl=ko" target="_blank">Google Scholar</a>
+        <a href="https://github.com/chaejiyeong" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/jiyeong-chae-3b67aa275/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-copy">© Jiyeong Chae (DGIST) · all rights reserved · 2026</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+
+  // 비공개 링크(href="#") 클릭 시 안내 메시지
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href="#"]');
+    if (!a) return;
+    e.preventDefault();
+    alert('나중에 공개 예정입니다.');
+  });
+
+  // GitHub repo stars/forks 실시간 fetch
+  async function loadRepoStats() {
+    const rows = document.querySelectorAll('[data-repo]');
+    for (const row of rows) {
+      const repo = row.dataset.repo;
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${repo}`);
+        if (!resp.ok) continue;
+        const data = await resp.json();
+        const stars = row.querySelector('.repo-stars');
+        const forks = row.querySelector('.repo-forks');
+        if (stars) stars.textContent = data.stargazers_count;
+        if (forks) forks.textContent = data.forks_count;
+      } catch (e) {
+        // silent fail — keep "—"
+      }
+    }
+  }
+  window.addEventListener('DOMContentLoaded', loadRepoStats);
+</script>
+
+</body>
+</html>
